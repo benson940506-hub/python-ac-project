@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大學生在外租屋：冷氣髒不髒？一秒檢測器</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Microsoft JhengHei", sans-serif;
+        }
+        body {
+            background: #f0f9ff;
+            color: #1e293b;
+            line-height: 1.6;
+            padding: 24px 16px;
+        }
+        .container {
+            max-width: 640px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        header h1 {
+            font-size: 1.65rem;
+            color: #0369a1;
+            margin-bottom: 6px;
+        }
+        header p {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 16px rgba(2, 132, 199, 0.08);
+            margin-bottom: 20px;
+            border: 1px solid #e2e8f0;
+        }
+        .step-tag {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group label.title {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 6px;
+            font-size: 0.98rem;
+        }
+        select, input[type="number"] {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 1rem;
+            background: #f8fafc;
+        }
+        select:focus, input[type="number"]:focus {
+            outline: none;
+            border-color: #0284c7;
+            background: #ffffff;
+        }
+        .check-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f8fafc;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+        .check-item:hover {
+            border-color: #0284c7;
+            background: #f0f9ff;
+        }
+        .check-item input {
+            width: 18px;
+            height: 18px;
+            accent-color: #0284c7;
+        }
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: #0284c7;
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn:hover {
+            background: #0369a1;
+        }
+        #result-card {
+            display: none;
+        }
+        .status-box {
+            padding: 18px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        .green { background: #dcfce7; color: #166534; border: 1.5px solid #86efac; }
+        .yellow { background: #fef3c7; color: #92400e; border: 1.5px solid #fcd34d; }
+        .red { background: #fee2e2; color: #991b1b; border: 1.5px solid #fca5a5; }
+        .status-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        .score-text {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+        .info-box {
+            background: #f8fafc;
+            border-left: 4px solid #0284c7;
+            padding: 14px 16px;
+            border-radius: 0 10px 10px 0;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+        .info-box strong {
+            display: block;
+            color: #0369a1;
+            margin-bottom: 4px;
+        }
+        details {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 14px 18px;
+            font-size: 0.9rem;
+            color: #475569;
+        }
+        summary {
+            font-weight: 700;
+            color: #0369a1;
+            cursor: pointer;
+        }
+        details ul {
+            margin-top: 10px;
+            padding-left: 20px;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>❄️ 大學生在外租屋：冷氣髒不髒？</h1>
+            <p>輸入租屋處冷氣現況，一秒判斷該自己洗濾網，還是叫房東請師傅拆洗！</p>
+        </header>
+
+        <div class="card">
+            <span class="step-tag">STEP 1 ｜ 輸入租屋處現況</span>
+
+            <div class="form-group">
+                <label class="title" for="landlord-clean">1. 剛搬進來時，房東有沒有先找人洗過冷氣？</label>
+                <select id="landlord-clean">
+                    <option value="yes">有，剛請師傅洗過才交屋</option>
+                    <option value="unknown" selected>不知道（房東沒說 / 看起來舊舊的）</option>
+                    <option value="no">完全沒洗過，直接沿用上一任房客的</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="title" for="months">2. 你已經住進去幾個月了？</label>
+                <input type="number" id="months" value="6" min="0" max="60">
+            </div>
+
+            <div class="form-group">
+                <label class="title" for="hours">3. 平均每天吹冷氣幾小時？</label>
+                <input type="number" id="hours" value="8" min="1" max="24">
+            </div>
+
+            <div class="form-group">
+                <label class="title">4. 租屋處環境條件（可複選）：</label>
+                <div class="check-list">
+                    <label class="check-item">
+                        <input type="checkbox" id="road">
+                        <span>靠近大馬路 / 粉塵多（容易卡灰塵）</span>
+                    </label>
+                    <label class="check-item">
+                        <input type="checkbox" id="humid">
+                        <span>套房不通風 / 浴室在室內很潮濕（易發霉）</span>
+                    </label>
+                    <label class="check-item">
+                        <input type="checkbox" id="pet">
+                        <span>室內有養寵物（細毛容易卡在風鼓）</span>
+                    </label>
+                </div>
+            </div>
+
+            <button class="btn" onclick="checkRenterAC()">🔍 立即檢測冷氣髒污程度</button>
+        </div>
+
+        <div class="card" id="result-card">
+            <span class="step-tag">STEP 2 ｜ 檢測結果與租屋族行動建議</span>
+
+            <div class="status-box" id="status-box">
+                <div class="status-title" id="status-title">-</div>
+                <div class="score-text" id="score-text">髒污風險指數：0 / 100 分</div>
+            </div>
+
+            <div class="info-box">
+                <strong>🦠 冷氣內部狀況與一度 5 元電費影響：</strong>
+                <span id="desc-text">-</span>
+            </div>
+
+            <div class="info-box">
+                <strong>🛠️ 租屋族現在該怎麼做？</strong>
+                <span id="action-text">-</span>
+            </div>
+        </div>
+
+        <details>
+            <summary>📌 點我展開：程式判斷邏輯說明（上台報告講解用）</summary>
+            <ul>
+                <li><strong>核心語法：</strong>使用條件判斷（<code>if / else if / else</code>）與權重累加計分（滿分 100 分）。</li>
+                <li><strong>計分規則：</strong>房東沒洗或不知道（+25～35 分）＋ 居住月數權重 ＋ 每日吹冷氣時數 ＋ 環境因子（大馬路、潮濕、寵物各 +10 分）。</li>
+                <li><strong>分級門檻：</strong>40 分以下為綠燈（自行洗濾網即可）；41～70 分為黃燈（建議向房東反應）；71 分以上為紅燈（急需請師傅深層拆洗）。</li>
+            </ul>
+        </details>
+    </div>
+
+    <script>
+        function checkRenterAC() {
+            const landlord = document.getElementById("landlord-clean").value;
+            const months = Number(document.getElementById("months").value);
+            const hours = Number(document.getElementById("hours").value);
+            const hasRoad = document.getElementById("road").checked;
+            const hasHumid = document.getElementById("humid").checked;
+            const hasPet = document.getElementById("pet").checked;
+
+            // 1. 權重計分邏輯
+            let score = 0;
+            if (landlord === "no") score += 35;
+            else if (landlord === "unknown") score += 25;
+            else score += 5;
+
+            score += Math.min(months * 2, 30); // 居住月數最高加 30 分
+            score += Math.round((hours / 24) * 15); // 每日時數最高加 15 分
+            if (hasRoad) score += 7;
+            if (hasHumid) score += 7;
+            if (hasPet) score += 8;
+
+            if (score > 100) score = 100;
+
+            // 2. 估算租屋處一度 5 元多花的冤枉電費
+            const extraCost = Math.round((score / 100) * hours * 30 * 0.8 * 5 * 0.2);
+
+            // 3. 條件判斷輸出結果
+            const statusBox = document.getElementById("status-box");
+            const statusTitle = document.getElementById("status-title");
+            const scoreText = document.getElementById("score-text");
+            const descText = document.getElementById("desc-text");
+            const actionText = document.getElementById("action-text");
+
+            statusBox.className = "status-box";
+
+            if (score <= 40) {
+                statusBox.classList.add("green");
+                statusTitle.innerText = "🟢 還算乾淨，可以安心吹！";
+                descText.innerText = "目前內部風鼓與鰭片積垢不多，冷房效率正常，不會多浪費電費。";
+                actionText.innerText = "每 3～4 週自己把外層「濾網」拆下來用清水沖洗、陰乾裝回即可。";
+            } else if (score <= 70) {
+                statusBox.classList.add("yellow");
+                statusTitle.innerText = "🟡 中度髒污，建議跟房東反應！";
+                descText.innerText = `只洗濾網已經不夠了，內部風鼓可能開始發霉，在租屋處一度電 5 元的情況下，每月大約多花 ${extraCost} 元冤枉電費。`;
+                actionText.innerText = "先每 2 週清洗一次濾網，並拍照（出風口黑點或灰塵）傳訊息詢問房東能否協助安排拆洗。";
+            } else {
+                statusBox.classList.add("red");
+                statusTitle.innerText = "🔴 嚴重發霉，急需請師傅拆洗！";
+                descText.innerText = `內部風鼓與水盤已累積大量黴菌與塵蟎，不僅容易吹出酸霉味、造成室內機滴水，每月更可能白白多繳約 ${extraCost} 元冤枉電費！`;
+                actionText.innerText = "強烈建議立刻聯繫房東請專業師傅「深層拆洗」（洗風鼓與鰭片），別再硬吹以免過敏或冷氣故障滴水。";
+            }
+
+            scoreText.innerText = `髒污風險指數：${score} / 100 分`;
+            const resultCard = document.getElementById("result-card");
+            resultCard.style.display = "block";
+            resultCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+    </script>
+</body>
+</html>
